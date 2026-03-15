@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capacitación — Fondos Especiales FCV/UNNE</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: linear-gradient(160deg, #f4f1eb 0%, #e8e2d5 100%);
+    min-height: 100vh;
+    padding: 20px 12px;
+    color: #1a1a2e;
+  }
+
+  /* BOTÓN PROGRAMA */
+  .btn-programa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    max-width: 520px;
+    margin: 0 auto 28px auto;
+    background: #1a3a5c;
+    color: #f4f1eb;
+    text-decoration: none;
+    padding: 14px 20px;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+    box-shadow: 0 4px 14px rgba(26,58,92,0.35);
+    transition: background 0.2s, transform 0.15s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn-programa:hover { background: #2e5f8a; transform: translateY(-2px); }
+  .btn-programa:active { transform: translateY(0); }
+  .btn-icono {
+    width: 36px; height: 36px; flex-shrink: 0;
+    background: rgba(255,255,255,0.15);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .btn-texto-principal { font-size: 14px; font-weight: bold; line-height: 1.3; }
+  .btn-texto-sub { font-size: 10px; opacity: 0.75; letter-spacing: 1px; text-transform: uppercase; margin-top: 2px; }
+
+  /* ENCABEZADO */
+  .encabezado {
+    text-align: center;
+    margin-bottom: 28px;
+    border-bottom: 3px double #1a3a5c;
+    padding-bottom: 20px;
+  }
+  .institucion { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #7a6a50; margin-bottom: 8px; }
+  .encabezado h1 { font-size: clamp(17px, 4vw, 26px); font-weight: bold; color: #1a3a5c; margin-bottom: 6px; line-height: 1.2; }
+  .encabezado h2 { font-size: clamp(13px, 3vw, 18px); font-weight: normal; color: #3a5a7c; margin-bottom: 10px; font-style: italic; }
+  .badge { display: inline-block; background: #1a3a5c; color: #f4f1eb; padding: 4px 16px; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; border-radius: 2px; }
+
+  .instruccion { text-align: center; font-size: 12px; color: #7a6a50; margin-bottom: 20px; }
+
+  /* GRILLA DE MÓDULOS */
+  .grilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+    max-width: 1100px;
+    margin: 0 auto 28px auto;
+  }
+  @media (max-width: 600px) {
+    .grilla { grid-template-columns: 1fr; }
+  }
+
+  .modulo {
+    background: #fff;
+    border: 2px solid var(--color);
+    border-radius: 6px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.07);
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+  .modulo:active { transform: scale(0.98); }
+  .modulo.abierto {
+    background: var(--color);
+    color: #f4f1eb;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+  }
+  .modulo-header { display: flex; align-items: flex-start; gap: 10px; }
+  .modulo-icono { font-size: 22px; flex-shrink: 0; line-height: 1.3; }
+  .modulo-num { font-size: 9px; letter-spacing: 2px; opacity: 0.6; margin-bottom: 3px; text-transform: uppercase; }
+  .modulo-titulo { font-size: 13px; font-weight: bold; line-height: 1.35; }
+
+  .flecha {
+    margin-left: auto;
+    font-size: 14px;
+    opacity: 0.5;
+    flex-shrink: 0;
+    transition: transform 0.2s;
+    align-self: center;
+  }
+  .modulo.abierto .flecha { transform: rotate(180deg); opacity: 0.8; }
+
+  .modulo-detalle {
+    display: none;
+    margin-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.3);
+    padding-top: 10px;
+  }
+  .modulo.abierto .modulo-detalle { display: block; }
+  .modulo-detalle ul { padding-left: 16px; margin: 0; }
+  .modulo-detalle li { font-size: 12px; line-height: 1.9; opacity: 0.92; }
+
+  /* TABLA RESUMEN */
+  .tabla-wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: #fff;
+    border: 2px solid #1a3a5c;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(26,58,92,0.10);
+  }
+  .tabla-titulo {
+    background: #1a3a5c;
+    color: #f4f1eb;
+    padding: 10px 16px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+  }
+  .tabla-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 11px; min-width: 480px; }
+  thead tr { background: #e8e2d5; }
+  thead th { padding: 8px 10px; text-align: left; border-bottom: 2px solid #1a3a5c; color: #1a3a5c; font-size: 10px; letter-spacing: 0.5px; white-space: nowrap; }
+  thead th:first-child { text-align: center; width: 40px; border-right: 1px solid #d0c8b8; }
+  thead th:nth-child(2) { border-right: 1px solid #d0c8b8; width: 170px; }
+  tbody tr:nth-child(even) { background: #faf8f5; }
+  tbody tr { border-bottom: 1px solid #e0d8cc; }
+  tbody td { padding: 8px 10px; vertical-align: top; line-height: 1.6; color: #3a3a4a; }
+  tbody td:first-child { text-align: center; border-right: 1px solid #e0d8cc; font-size: 15px; }
+  tbody td:nth-child(2) { border-right: 1px solid #e0d8cc; font-weight: bold; font-size: 10px; line-height: 1.4; color: #1a3a5c; }
+  tbody td:nth-child(3) { font-size: 10px; }
+
+  /* nota scroll en mobile */
+  .tabla-hint {
+    display: none;
+    text-align: center;
+    font-size: 10px;
+    color: #9a8a70;
+    margin-top: 6px;
+    font-family: Arial, sans-serif;
+  }
+  @media (max-width: 600px) { .tabla-hint { display: block; } }
+
+  .pie {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 10px;
+    color: #9a8a70;
+    letter-spacing: 1px;
+    padding-bottom: 16px;
+    font-family: Arial, sans-serif;
+  }
+</style>
+</head>
+<body>
+
+<!-- BOTÓN PROGRAMA COMPLETO -->
+<a class="btn-programa" href="https://docs.google.com/document/d/13xzzkfzbnX4eVz5SyyroSVerHEtNsLPn/edit?usp=drive_link&ouid=114024165824039143198&rtpof=true&sd=true" target="_blank">
+  <div class="btn-icono">📄</div>
+  <div>
+    <div class="btn-texto-principal">Ver Programa Completo de Capacitación</div>
+    <div class="btn-texto-sub">Documento oficial · Google Drive</div>
+  </div>
+</a>
+
+<!-- ENCABEZADO -->
+<div class="encabezado">
+  <div class="institucion">Facultad de Ciencias Veterinarias &middot; UNNE</div>
+  <h1>PROGRAMA DE CAPACITACIÓN</h1>
+  <h2>Responsables de Fondos Especiales</h2>
+  <span class="badge">Administración &middot; Rendición &middot; Control</span>
+</div>
+
+<p class="instruccion">Toque cada módulo para ver el contenido detallado</p>
+
+<div class="grilla" id="grilla"></div>
+
+<div class="tabla-wrapper">
+  <div class="tabla-titulo">Cuadro resumen — contenidos de la oferta de capacitación</div>
+  <div class="tabla-scroll">
+    <table>
+      <thead>
+        <tr><th>N°</th><th>Módulo / Título</th><th>Contenidos clave</th></tr>
+      </thead>
+      <tbody id="tabla-body"></tbody>
+    </table>
+  </div>
+</div>
+<p class="tabla-hint">← Deslizá para ver la tabla completa →</p>
+
+<div class="pie">FCV &middot; UNNE — Área de Administración y Gestión de Fondos Especiales</div>
+
+<script>
+const modulos = [
+  { num:1, icono:"📋", color:"#1a3a5c", titulo:"NORMATIVA VIGENTE",
+    contenido:["Resolución N° 872/2024 CS"] },
+  { num:2, icono:"📝", color:"#0e5e4e", titulo:"PRESENTACIÓN NOTA",
+    contenido:["Destinatario correcto (Decano)","Identificación del fondo y proyecto","Monto solicitado y justificación del gasto","Firma, aclaración y cargo del responsable","Fecha"] },
+  { num:3, icono:"✅", color:"#5a3a00", titulo:"GASTOS ADMISIBLES",
+    contenido:["Insumos y materiales de uso corriente","Servicios de terceros debidamente justificados","Bienes de uso","Gastos expresamente excluidos por normativa"] },
+  { num:4, icono:"🧾", color:"#3a1a5c", titulo:"TIPOS DE COMPROBANTES VÁLIDOS",
+    contenido:["Facturas tipo B y C con CAE/CAI vigente","Tickets fiscales con controlador homologado","Recibos oficiales numerados","Remitos asociados a facturas","Comprobantes de pago electrónico (transferencias, CBU)"] },
+  { num:5, icono:"📤", color:"#1a3a5c", titulo:"NOTA DE RENDICIÓN",
+    contenido:["Período y monto total rendido","Referencia al expediente y/o resolución de autorización original","Firma del responsable del fondo","Plazo máximo de presentación post-ejecución","Devoluciones"] },
+  { num:6, icono:"📊", color:"#0e5e4e", titulo:"PLANILLA DE COMPROBANTES Y DETALLE DE GASTOS REALIZADOS",
+    contenido:["N° de orden, fecha y tipo de comprobante","Proveedor / Razón social y CUIT","Concepto detallado del gasto","Monto unitario y total","Imputación presupuestaria"] },
+  { num:7, icono:"⚠️", color:"#7a2a00", titulo:"ERRORES COMUNES Y SUBSANACIONES",
+    contenido:["Comprobantes con fecha fuera del período autorizado","Facturas sin CAE o con datos del emisor incorrectos","Falta de correlato entre factura y comprobante de transferencia","Gastos no admisibles incluidos en la rendición","Procedimiento de nota de subsanación"] },
+  { num:8, icono:"🗂️", color:"#3a1a5c", titulo:"DOCUMENTACIÓN RESPALDATORIA",
+    contenido:["Presentar originales de Facturas y comprobantes de transferencia","Cotizaciones previas (mínimo 3 para montos significativos)","Conformidad del beneficiario / destinatario"] },
+  { num:9, icono:"🏛️", color:"#1a4a2a", titulo:"BIENES DE USO",
+    contenido:["Definición y umbral de valor para clasificar como Bien de Uso","Alta en el inventario patrimonial de la FCV/UNNE","Número de inventario en la factura y planilla","Responsabilidad del custodio y afectación al proyecto","Procedimiento ante baja, traslado o extravío del bien"] },
+];
+
+const grilla = document.getElementById('grilla');
+modulos.forEach(mod => {
+  const div = document.createElement('div');
+  div.className = 'modulo';
+  div.style.setProperty('--color', mod.color);
+  div.innerHTML = `
+    <div class="modulo-header">
+      <span class="modulo-icono">${mod.icono}</span>
+      <div style="flex:1">
+        <div class="modulo-num">Módulo ${mod.num}</div>
+        <div class="modulo-titulo">${mod.titulo}</div>
+      </div>
+      <span class="flecha">▼</span>
+    </div>
+    <div class="modulo-detalle">
+      <ul>${mod.contenido.map(i => `<li>${i}</li>`).join('')}</ul>
+    </div>`;
+  div.addEventListener('click', () => div.classList.toggle('abierto'));
+  grilla.appendChild(div);
+});
+
+const tbody = document.getElementById('tabla-body');
+modulos.forEach(mod => {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td>${mod.icono}</td>
+    <td style="color:${mod.color}">${mod.titulo}</td>
+    <td>${mod.contenido.join(' · ')}</td>`;
+  tbody.appendChild(tr);
+});
+</script>
+</body>
+</html>
